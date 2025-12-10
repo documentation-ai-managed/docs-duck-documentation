@@ -1,0 +1,119 @@
+---
+title: Getting Started with Duck Documentation
+description: Set up your Duck Documentation space quickly and start creating your first documents. This guide covers account creation, initial configuration, and basic navigation to get you productive right away.
+---
+
+## Overview
+
+Duck Documentation helps you organize and manage project documentation in a centralized space. You create custom spaces for different projects, upload content in Markdown or MDX format, and collaborate with your team. Follow these steps to set up your account, create your first space, upload content, and navigate effectively.
+
+<Callout kind="tip">
+  Use your brand color `#3B82F6` in custom themes for a consistent look across all documents.
+</Callout>
+
+## Create Your Account
+
+Sign up for Duck Documentation in under two minutes. You need an email address and a secure password.
+
+<Steps>
+  <Step title="Visit the Signup Page" icon="user-plus">
+    Go to `https://duckdocs.com/signup` and enter your email address.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for the verification link from Duck Documentation and click it to activate your account.
+  </Step>
+  <Step title="Set Password" icon="lock">
+    Choose a strong password meeting these requirements: at least 12 characters, including uppercase, lowercase, numbers, and symbols.
+  </Step>
+</Steps>
+
+## Create Your First Space
+
+Spaces organize your documentation by project. Create one for your current work.
+
+<Tabs>
+  <Tab title="Web Interface" icon="globe">
+    <Steps>
+      <Step title="New Space" icon="plus">
+        From the dashboard, click **New Space** and name it `MyProjectDocs`.
+      </Step>
+      <Step title="Configure Settings">
+        Set visibility to **Private** initially, add your brand color `#3B82F6`, and save.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="CLI" icon="terminal">
+    Install the Duck CLI first, then create a space programmatically.
+
+    <CodeGroup tabs="npm,yarn">
+```bash
+npm install -g @duckdocs/cli
+```
+```bash
+yarn global add @duckdocs/cli
+```
+    </CodeGroup>
+
+    ```bash
+    duck space create MyProjectDocs --color #3B82F6 --private
+    ```
+  </Tab>
+</Tabs>
+
+## Upload Initial Content
+
+Add your first documents via drag-and-drop or CLI for efficiency.
+
+<Columns cols={2}>
+  <Card title="Drag and Drop" icon="upload" href="#">
+    Drag MDX files directly into your space browser window. Supports bulk uploads up to 100 files.
+  </Card>
+  <Card title="CLI Sync" icon="git-pull-request" href="#">
+    Use the CLI to sync entire folders from your local repo.
+  </Card>
+</Columns>
+
+```bash highlight="2-4"
+duck space sync MyProjectDocs ./docs-folder \
+  --exclude "node_modules/**" \
+  --include "*.mdx"
+```
+
+<Callout kind="info">
+  Uploaded files automatically parse as MDX, enabling components like `<Callout>` and `<Steps>`.
+</Callout>
+
+## Basic Navigation Tips
+
+Master the interface quickly with these key areas.
+
+<ExpandableGroup>
+  <Expandable title="Dashboard Overview" default-open="true">
+    Access all your spaces from the main dashboard. Use the search bar to find documents by title or content.
+  </Expandable>
+  <Expandable title="Sidebar Navigation">
+    Pin frequently used spaces to the sidebar. Right-click documents for quick actions like duplicate or export.
+  </Expandable>
+</ExpandableGroup>
+
+```mermaid
+graph TD
+    A[Dashboard] --> B[Spaces]
+    B --> C[Documents]
+    C --> D[Editor]
+    D --> E[Preview]
+```
+
+<Columns cols={3}>
+  <Card title="Quick Search" icon="search" href="#">
+    Press `<kbd>Ctrl</kbd>+<kbd>K</kbd>` to open global search.
+  </Card>
+  <Card title="Version History" icon="git-branch" href="#">
+    View changes and restore previous versions from the document menu.
+  </Card>
+  <Card title="Share Links" icon="share-2" href="#">
+    Generate public or private share links for collaboration.
+  </Card>
+</Columns>
+
+Your Duck Documentation space is now ready. Explore advanced features like custom themes and integrations next.

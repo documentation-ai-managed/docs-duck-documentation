@@ -1,0 +1,139 @@
+---
+title: Configuring Your Documentation Space
+description: Customize your Duck space to fit your team's needs, from permissions to themes and advanced settings. This covers all options for tailoring the platform.
+---
+
+## Overview
+
+Tailor your Duck Documentation space to match your team's workflow. Manage user permissions to control access, apply custom themes for branding, adjust advanced settings for performance, and set up exports for backups. These configurations ensure your documentation stays secure, visually consistent, and easy to maintain.
+
+<Columns cols={3}>
+  <Card title="Permissions" icon="users" href="#user-permissions">
+    Define roles and access levels for team members.
+  </Card>
+  <Card title="Themes" icon="palette" href="#theme-branding">
+    Customize colors, logos, and layouts.
+  </Card>
+  <Card title="Advanced" icon="settings" href="#advanced-settings">
+    Fine-tune integrations and behaviors.
+  </Card>
+</Columns>
+
+## User Permissions and Roles
+
+Control who can view, edit, or administer your documentation. Duck provides three core roles: Admin, Editor, and Viewer.
+
+| Role     | View | Edit | Administer | Description                          |
+|----------|------|------|------------|--------------------------------------|
+| Admin    | ✅   | ✅   | ✅         | Full control, including user management |
+| Editor   | ✅   | ✅   | ❌         | Edit content and settings            |
+| Viewer   | ✅   | ❌   | ❌         | Read-only access                     |
+
+<Callout kind="tip">
+  Assign roles via the Members tab in your space settings. Start with Viewer for external collaborators.
+</Callout>
+
+<Tabs>
+  <Tab title="Invite Users" icon="user-plus">
+    1. Navigate to **Settings > Members**.
+    2. Click **Invite Member**.
+    3. Enter email and select role.
+
+    Use this for quick team onboarding.
+  </Tab>
+  <Tab title="Bulk Import" icon="upload">
+    Upload a CSV file with columns: `email,role`.
+
+    ```csv
+    email,role
+    alice@team.com,Admin
+    bob@team.com,Editor
+    carol@team.com,Viewer
+    ```
+  </Tab>
+</Tabs>
+
+## Theme and Branding Setup
+
+Apply your brand to the documentation space. Set primary colors, upload logos, and customize fonts.
+
+<Steps>
+  <Step title="Access Theme Settings" icon="palette">
+    Go to **Settings > Appearance**.
+  </Step>
+  <Step title="Upload Assets">
+    Drag and drop your logo (PNG, max 2MB) and favicon.
+  </Step>
+  <Step title="Set Colors">
+    Enter your brand color, like `#3B82F6` for primary blue.
+  </Step>
+  <Step title="Preview and Save">
+    Review changes live, then click **Apply**.
+  </Step>
+</Steps>
+
+Customize further with a theme JSON file for advanced layouts.
+
+<CodeGroup tabs="JSON,YAML">
+  ```json
+  {
+    "primaryColor": "#3B82F6",
+    "logoUrl": "https://your-domain.com/logo.png",
+    "fontFamily": "Inter, sans-serif",
+    "sidebarWidth": "280px"
+  }
+  ```
+  ```yaml
+  primaryColor: "#3B82F6"
+  logoUrl: "https://your-domain.com/logo.png"
+  fontFamily: "Inter, sans-serif"
+  sidebarWidth: 280px
+  ```
+</CodeGroup>
+
+## Advanced Settings
+
+Fine-tune behavior for power users. Enable features like search indexing or custom domains.
+
+<ExpandableGroup>
+  <Expandable title="Integrations" default-open="true">
+    Connect Slack or GitHub for notifications.
+
+    Set webhook URL: `https://hooks.slack.com/services/YOUR_WEBHOOK`.
+
+    <Callout kind="alert">
+      Test webhooks before enabling production alerts.
+    </Callout>
+  </Expandable>
+  <Expandable title="Performance Options">
+    Enable caching for `<1s` load times. Adjust via:
+
+    ```javascript
+    // config.js example
+    export const cacheTtl = 300; // 5 minutes in seconds
+    ```
+  </Expandable>
+</ExpandableGroup>
+
+## Export and Backup Options
+
+Protect your content with regular exports. Duck supports PDF, Markdown, and full space archives.
+
+<Tabs>
+  <Tab title="Manual Export" icon="download">
+    1. Go to **Settings > Export**.
+    2. Select format (MD, PDF).
+    3. Download archive.
+  </Tab>
+  <Tab title="Scheduled Backups" icon="calendar">
+    Enable daily backups to S3 or Google Drive.
+
+    Configure with `YOUR_STORAGE_KEY`.
+  </Tab>
+</Tabs>
+
+<Callout kind="success">
+  Schedule weekly exports to comply with data retention policies.
+</Callout>
+
+Regular configuration reviews keep your space optimized. Revisit these settings as your team grows.

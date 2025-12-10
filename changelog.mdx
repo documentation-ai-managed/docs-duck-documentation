@@ -1,0 +1,127 @@
+---
+title: Changelog
+description: Track the evolution of Duck Documentation with detailed release notes. See what's new in each version, including bug fixes, features, and improvements.
+---
+
+## Recent Releases
+
+Stay updated with the latest enhancements in Duck Documentation. You review changes here to understand new capabilities, fixes, and migration steps. Use the version selector in your dashboard to switch between releases.
+
+<Columns cols={3}>
+  <Card title="v1.2.0" icon="zap" href="#v120">
+    Latest release with performance boosts.
+  </Card>
+  <Card title="v1.1.0" icon="package" href="#v110">
+    Major feature additions.
+  </Card>
+  <Card title="v1.0.0" icon="rocket" href="#v100">
+    Initial stable release.
+  </Card>
+</Columns>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for shared docs
+- Introduced custom themes with your brand colors like `#3B82F6`
+- New search indexing for faster navigation
+
+## Improvements
+
+- Enhanced editor performance by `>30%`
+- Better mobile responsiveness
+
+## Bug Fixes
+
+- Fixed export to PDF rendering issues
+- Resolved sync conflicts during edits
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated version history with diff viewer
+- Added API endpoints for programmatic doc management
+
+## Bug Fixes
+
+- Corrected authentication token refresh logic
+- Fixed sidebar collapse on resize
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core documentation editor with MDX support
+- User authentication and team workspaces
+- Basic navigation and search
+
+## Breaking Changes
+
+- Updated config format to use `{docsRoot: '/content'}`
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to upgrade Duck Documentation safely.
+
+<Steps>
+  <Step title="Backup" icon="database">
+    Export your current docs to avoid data loss.
+  </Step>
+  <Step title="Update Package" icon="package">
+    <Tabs>
+      <Tab title="npm" icon="npm">
+        ```bash
+        npm install duck-docs@latest
+        ```
+      </Tab>
+      <Tab title="yarn" icon="yarn">
+        ```bash
+        yarn add duck-docs@latest
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Migrate Config" icon="settings">
+    Update your `{config.json}` file:
+
+    <CodeGroup tabs="Before,After">
+      ```json
+      {
+        "root": "./docs"
+      }
+      ```
+      ```json
+      {
+        "docsRoot": "./content",
+        "themeColor": "#3B82F6"
+      }
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Restart Server" icon="refresh-cw">
+    Run `npm run dev` to apply changes.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Test upgrades in a staging environment first. Check the [migration guide](https://duck-docs.com/migration) for version-specific details.
+</Callout>
+
+## Known Issues
+
+<ExpandableGroup>
+  <Expandable title="Search indexing delays" default-open="true">
+    Large docs (`>500` pages) may take up to 5 minutes to index fully. Monitor progress in the dashboard.
+  </Expandable>
+  <Expandable title="Custom domain SSL">
+    Self-hosted setups require manual certificate setup. Use Let's Encrypt for automation.
+  </Expandable>
+</ExpandableGroup>

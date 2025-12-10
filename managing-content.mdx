@@ -1,0 +1,136 @@
+---
+title: Managing and Organizing Content
+description: Learn how to structure, edit, and collaborate on your documentation within Duck. This page explores best practices for maintaining organized and up-to-date project docs.
+---
+
+## Overview
+
+Duck Documentation provides a flexible workspace to create, organize, and collaborate on your project docs. You structure content using pages, folders, and tags while leveraging built-in collaboration tools and version control. Follow these best practices to keep your documentation scalable and team-friendly.
+
+<Columns cols={3}>
+  <Card title="Create Pages" icon="file-plus" href="#">
+    Start new docs quickly with templates.
+  </Card>
+  <Card title="Organize Structure" icon="folder" href="#">
+    Use folders and tags for navigation.
+  </Card>
+  <Card title="Collaborate" icon="users" href="#">
+    Edit together with real-time changes.
+  </Card>
+</Columns>
+
+## Creating and Editing Pages
+
+You create pages directly in the Duck editor. Begin with a new page, add YAML frontmatter for metadata, and write in MDX.
+
+<Steps>
+  <Step title="Create a Page" icon="plus">
+    Click the `+ New Page` button in the sidebar. Choose a blank template or import from Markdown.
+  </Step>
+  <Step title="Add Frontmatter" icon="settings">
+    Insert YAML at the top:
+
+    <CodeGroup tabs="MDX,YAML">
+      ```mdx
+      ---
+      title: My Page
+      description: Page summary here.
+      ---
+      ```
+      ```yaml
+      title: My Page
+      description: Page summary here.
+      tags: ["guide", "api"]
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Edit Content" icon="edit-3">
+    Use the visual editor for Markdown and components. Preview changes live.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Always define `title` and `description` in frontmatter for better search and navigation.
+</Callout>
+
+## Organizing with Folders and Tags
+
+Maintain structure using folders for hierarchy and tags for cross-referencing.
+
+<Tabs>
+  <Tab title="Folders" icon="folder">
+    Create nested folders in the sidebar.
+
+    ```bash
+    docs/
+    ├── api/
+    │   ├── endpoints.mdx
+    │   └── auth.mdx
+    └── guides/
+        └── quickstart.mdx
+    ```
+
+    Folders appear in the navigation tree automatically.
+  </Tab>
+  <Tab title="Tags" icon="tag">
+    Assign tags in frontmatter for filtering.
+
+    ```yaml
+    tags: ["api", "beginner", "reference"]
+    ```
+
+    Use the tag filter in search to find related pages.
+  </Tab>
+</Tabs>
+
+| Method   | Best For                  | Example Use Case             |
+|----------|---------------------------|------------------------------|
+| Folders  | Hierarchical navigation   | API > Endpoints > Users      |
+| Tags     | Cross-page discovery      | Filter all "beginner" guides |
+
+## Collaboration Features
+
+Invite team members to edit pages in real-time. Changes sync instantly, with @mentions for reviews.
+
+<ExpandableGroup>
+  <Expandable title="Share and Permissions" default-open="true">
+    Set read/write access per page or folder. Use `@username` to notify collaborators.
+  </Expandable>
+  <Expandable title="Comments and History">
+    Add inline comments. View change history with diff previews.
+  </Expandable>
+</ExpandableGroup>
+
+## Version Control Basics
+
+Duck integrates with Git for backups. Connect your repo to publish changes.
+
+<CodeGroup tabs="Git CLI,Connect Repo">
+  ```bash
+  git add docs/managing-content.mdx
+  git commit -m "Update organizing guide"
+  git push origin main
+  ```
+  ```mdx
+  # In Duck settings
+  Repo URL: https://github.com/your-org/duck-docs.git
+  Branch: main
+  ```
+</CodeGroup>
+
+<Callout kind="success">
+  Commit frequently and use descriptive messages to track changes effectively.
+</Callout>
+
+```mermaid
+graph TD
+    A[Create Page] --> B[Edit Content]
+    B --> C{Add Tags?}
+    C -->|Yes| D[Assign Tags]
+    C -->|No| E[Save & Publish]
+    D --> E
+    E --> F[Collaborate]
+    F --> G[Commit to Git]
+```
+
+This workflow keeps your docs organized and versioned. Scale as your project grows.
